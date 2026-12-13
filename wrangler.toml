@@ -1,0 +1,25 @@
+name = "palimpsest"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+
+# Static site + contributions are served from ./public through the Worker,
+# so the Worker can attach security headers to everything.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "palimpsest"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+[vars]
+OWNER_LOGIN = "your-github-username"          # you: the only person allowed to change protected files
+REPO = "your-github-username/palimpsest"      # owner/name of the public repository
+CLAIM_HOURS = "48"                            # exclusive window to submit a PR
+MIN_ACCOUNT_AGE_DAYS = "7"                    # blocks brand-new throwaway GitHub accounts
+
+# Secrets (set with `wrangler secret put NAME`, never commit them):
+#   GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, SESSION_SECRET, ACTION_SECRET, ADMIN_TOKEN

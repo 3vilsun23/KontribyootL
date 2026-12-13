@@ -1,0 +1,11 @@
+{
+  "name": "palimpsest",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init:local": "wrangler d1 execute palimpsest --local --file=schema.sql",
+    "db:init:remote": "wrangler d1 execute palimpsest --remote --file=schema.sql"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

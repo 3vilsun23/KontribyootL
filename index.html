@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palimpsest, a website written by strangers</title>
+<meta name="description" content="A website that is never finished. Written once by its maker, then rewritten, layer by layer, by strangers.">
+<meta name="theme-color" content="#0f0e13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="haze" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="/" aria-label="Palimpsest">P</a>
+    <nav>
+      <a href="#opportunity">Opportunity</a>
+      <a href="#hall">Hall of Fame</a>
+      <a href="#layers">Layers</a>
+      <a id="repo-link" href="https://github.com" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero reveal">
+      <h1 class="name" data-text="Palimpsest"><span>Palimpsest</span></h1>
+      <p class="lede">A website that is never finished. Written once by its maker, then rewritten, layer by layer, by strangers.</p>
+    </div>
+
+    <section id="concept" class="reveal">
+      <h2>How it works</h2>
+      <div class="prose">
+        <p>The name, this description and the charter below belong to one person and never change. Everything else is open. A game, a tool, a strange experiment, a place to sit quietly: whatever a stranger decides this site should also be.</p>
+        <p>Now and then, without warning, a single opportunity opens. The first person to claim it holds it alone for forty-eight hours. They build it, send it to the public repository, and the maker decides whether it becomes part of the site.</p>
+      </div>
+      <ul class="charter">
+        <li><strong>One.</strong>The name, the description and these rules can only be changed by the maker.</li>
+        <li><strong>Two.</strong>Beyond that, anything may be added: games, tools, visualizations, whole pages.</li>
+        <li><strong>Three.</strong>An opportunity opens at a time nobody knows. Whoever claims it first holds it exclusively for forty-eight hours.</li>
+        <li><strong>Four.</strong>Every contribution is read by hand. Only what is merged joins the site.</li>
+        <li><strong>Five.</strong>Contributions live in their own sealed room and cannot touch the rest of the site.</li>
+        <li><strong>Six.</strong>Whoever is accepted may be named in the Hall of Fame. Nothing in it is ever removed.</li>
+      </ul>
+    </section>
+
+    <section id="opportunity" class="reveal">
+      <h2>The next opportunity</h2>
+      <div id="opportunity-body" class="opp"><p class="quiet">Listening for it.</p></div>
+    </section>
+
+    <section id="hall" class="reveal">
+      <h2>The Great Hall of Fame</h2>
+      <div class="stats">
+        <div class="stat"><b id="stat-contributors">0</b><span>contributors</span></div>
+        <div class="stat"><b id="stat-accepted">0</b><span>accepted contributions</span></div>
+      </div>
+      <div id="hall-list" class="hall"></div>
+    </section>
+
+    <section id="layers" class="reveal">
+      <h2>The layers so far</h2>
+      <ul id="layer-list" class="layers"></ul>
+    </section>
+  </main>
+
+  <footer class="site">
+    <span>Palimpsest. Open source, written in public.</span>
+    <a id="repo-link-2" href="https://github.com" rel="noopener">View the repository on GitHub</a>
+  </footer>
+</div>
+</body>
+</html>
