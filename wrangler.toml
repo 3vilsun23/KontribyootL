@@ -13,7 +13,7 @@ not_found_handling = "404-page"
 [[d1_databases]]
 binding = "DB"
 database_name = "kontributomy"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "247d7060-8002-4c83-ad31-d31b5f87937c"
 
 [vars]
 OWNER_LOGIN = "3vilsun23"          # you: the only person allowed to change protected files
