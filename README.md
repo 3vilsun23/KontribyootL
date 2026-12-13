@@ -1,4 +1,4 @@
-# Palimpsest
+# Kontributomy
 
 A minimalist website that is rewritten by strangers, one opportunity at a time. Cloudflare Workers + D1, GitHub OAuth, GitHub Actions. Everything fits inside Cloudflare's and GitHub's free tiers.
 
@@ -23,9 +23,9 @@ You need a Cloudflare account (free), a GitHub account, and Node 20+.
 
 1. **Create the public repo** on GitHub and push this folder to `main`. Edit `.github/CODEOWNERS` (your username).
 2. **Install and log in:** `npm install` then `npx wrangler login`.
-3. **Create the database:** `npx wrangler d1 create palimpsest`. Copy the `database_id` into `wrangler.toml`, and set `OWNER_LOGIN` and `REPO` there.
+3. **Create the database:** `npx wrangler d1 create kontributomy`. Copy the `database_id` into `wrangler.toml`, and set `OWNER_LOGIN` and `REPO` there.
 4. **Load the schema:** `npm run db:init:remote`.
-5. **Create a GitHub OAuth App** (Settings, Developer settings, OAuth Apps). Homepage URL: your site URL. Callback URL: `https://YOUR-SITE/api/auth/callback`. Your site URL is shown after the first deploy (`https://palimpsest.<account>.workers.dev`) or is your custom domain. If you don't know it yet, deploy once first (step 7), then come back and edit the app.
+5. **Create a GitHub OAuth App** (Settings, Developer settings, OAuth Apps). Homepage URL: your site URL. Callback URL: `https://YOUR-SITE/api/auth/callback`. Your site URL is shown after the first deploy (`https://kontributomy.<account>.workers.dev`) or is your custom domain. If you don't know it yet, deploy once first (step 7), then come back and edit the app.
 6. **Set the secrets:**
    ```
    npx wrangler secret put GITHUB_CLIENT_ID

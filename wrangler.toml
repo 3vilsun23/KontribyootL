@@ -1,4 +1,4 @@
-name = "palimpsest"
+name = "kontributomy"
 main = "src/worker.js"
 compatibility_date = "2025-09-01"
 
@@ -12,12 +12,12 @@ not_found_handling = "404-page"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "palimpsest"
+database_name = "kontributomy"
 database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
 
 [vars]
-OWNER_LOGIN = "your-github-username"          # you: the only person allowed to change protected files
-REPO = "your-github-username/palimpsest"      # owner/name of the public repository
+OWNER_LOGIN = "3vilsun23"          # you: the only person allowed to change protected files
+REPO = "3vilsun23/KontribyootL"      # owner/name of the public repository
 CLAIM_HOURS = "48"                            # exclusive window to submit a PR
 MIN_ACCOUNT_AGE_DAYS = "7"                    # blocks brand-new throwaway GitHub accounts
 

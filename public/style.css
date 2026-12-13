@@ -26,7 +26,7 @@ a{color:inherit}
 
 /* hero: the one memorable thing, a name written over its own earlier drafts */
 .hero{padding:clamp(4rem,14vh,9rem) 0 clamp(3rem,9vh,6rem)}
-.name{position:relative;margin:0;font:300 clamp(3.4rem,15.5vw,11.5rem)/.95 var(--serif);letter-spacing:-.02em}
+.name{position:relative;margin:0;font:300 clamp(2.6rem,12.5vw,9.5rem)/.95 var(--serif);letter-spacing:-.02em}
 .name span{position:relative;display:block}
 .name::before,.name::after{content:attr(data-text);position:absolute;inset:0;color:var(--ghost);pointer-events:none;user-select:none}
 .name::before{transform:translate(.045em,-.05em);animation:layer1 26s ease-in-out infinite alternate}

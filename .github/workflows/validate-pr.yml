@@ -1,0 +1,37 @@
+name: Validate contribution
+
+# pull_request_target runs the workflow from the BASE branch with access to secrets,
+# so it works for pull requests from forks. It must never check out or run PR code.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: validate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node .github/scripts/validate.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          WORKER_URL: ${{ vars.WORKER_URL }}
+          ACTION_SECRET: ${{ secrets.ACTION_SECRET }}
+          OWNER_LOGIN: ${{ vars.OWNER_LOGIN || github.repository_owner }}

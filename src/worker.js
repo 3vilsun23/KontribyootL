@@ -1,8 +1,8 @@
-// Palimpsest: one Worker for the API, GitHub OAuth, atomic claims, PR validation and static hosting.
+// Kontributomy: one Worker for the API, GitHub OAuth, atomic claims, PR validation and static hosting.
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
-const UA = 'palimpsest-worker';
+const UA = 'kontributomy-worker';
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 const ID_RE = /^hc-[a-z0-9]{10}$/;
 

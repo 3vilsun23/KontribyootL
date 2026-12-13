@@ -1,0 +1,32 @@
+name: Record review outcome
+
+# Tells the Worker what happened to a pull request: merged means accepted
+# (and the Hall of Fame entry is written); closed means rejected or withdrawn.
+on:
+  pull_request_target:
+    types: [closed]
+
+permissions: {}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      WORKER_URL: ${{ vars.WORKER_URL }}
+      ACTION_SECRET: ${{ secrets.ACTION_SECRET }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      SENDER: ${{ github.event.sender.login }}
+    steps:
+      - name: Merged, so accept
+        if: github.event.pull_request.merged == true
+        run: |
+          curl -fsS -X POST "${WORKER_URL%/}/api/internal/accept" \
+            -H "Authorization: Bearer $ACTION_SECRET" -H 'content-type: application/json' \
+            -d "$(jq -n --argjson n "$PR_NUMBER" --arg u "$PR_URL" '{pr_number:$n, pr_url:$u}')"
+      - name: Closed without merging
+        if: github.event.pull_request.merged == false
+        run: |
+          curl -fsS -X POST "${WORKER_URL%/}/api/internal/closed" \
+            -H "Authorization: Bearer $ACTION_SECRET" -H 'content-type: application/json' \
+            -d "$(jq -n --argjson n "$PR_NUMBER" --arg s "$SENDER" '{pr_number:$n, sender:$s}')"

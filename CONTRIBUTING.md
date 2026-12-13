@@ -1,4 +1,4 @@
-# Contributing to Palimpsest
+# Contributing to Kontributomy
 
 Contributions happen only through **opportunities** announced on the website.
 

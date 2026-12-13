@@ -1,4 +1,4 @@
--- Palimpsest D1 schema. Safe to run more than once.
+-- Kontributomy D1 schema. Safe to run more than once.
 
 CREATE TABLE IF NOT EXISTS opportunities (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
